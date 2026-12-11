@@ -10,6 +10,8 @@ pub enum AExp {
     Mult(Box<AExp>, Box<AExp>),
     Sub(Box<AExp>, Box<AExp>),
     Iand(Box<AExp>, Box<AExp>),
+    Shl(Box<AExp>, Box<AExp>), // e1 << e2 = e1 * 2^e2
+    Shr(Box<AExp>, Box<AExp>), // e1 >> e2 = floor(e1 / 2^e2)
 }
 
 // Boolean Expressions (BExp)
