@@ -41,5 +41,18 @@ pub fn nos(c: (Stm, State)) -> State {
                 state
             }
         }
+
+        // DoWhile: [do-while_tt] and [do-while_ff]
+        Stm::DoWhile(body, b) => {
+            // Execute S at least once: <S, s> -> s'
+            let s_prime = nos(((*body).clone(), state));
+            if is_tt(&solve_b(&b, &s_prime)) {
+                // [do-while_tt]: B[b]s' = tt, <Do S while b, s'> -> s''
+                nos((Stm::DoWhile(body, b), s_prime))
+            } else {
+                // [do-while_ff]: B[b]s' = ff, return s'
+                s_prime
+            }
+        }
     }
 }

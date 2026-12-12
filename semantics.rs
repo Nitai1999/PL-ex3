@@ -114,3 +114,28 @@ pub fn s2() -> State {
     s.insert("y".to_string(), 5);
     s
 }
+
+// Initial state s3 (x = 5, y = 2) for test6
+pub fn s3() -> State {
+    let mut s = HashMap::new();
+    s.insert("x".to_string(), 5);
+    s.insert("y".to_string(), 2);
+    s
+}
+
+// Initial state s4 (x = 40, count = 0) for test7
+pub fn s4() -> State {
+    let mut s = HashMap::new();
+    s.insert("x".to_string(), 40);
+    s.insert("count".to_string(), 0);
+    s
+}
+
+// Initial state s5 (a = 13, b = 6, c = 0) for test8
+pub fn s5() -> State {
+    let mut s = HashMap::new();
+    s.insert("a".to_string(), 13);
+    s.insert("b".to_string(), 6);
+    s.insert("c".to_string(), 0);
+    s
+}
